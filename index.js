@@ -80,8 +80,12 @@ app.post('/generate-swp', async (req, res) => {
     }
 });
 
-const PORT = process.env.PORT || 8080;
-app.listen(PORT, () => {
-    console.log(`SafeWork AI Copilot Plugin running on port ${PORT}`);
-    console.log(`Copilot Manifest URL: http://localhost:${PORT}/.well-known/ai-plugin.json`);
-});
+if (process.env.NODE_ENV !== 'production') {
+    const PORT = process.env.PORT || 8080;
+    app.listen(PORT, () => {
+        console.log(`SafeWork AI Copilot Plugin running on port ${PORT}`);
+        console.log(`Copilot Manifest URL: http://localhost:${PORT}/.well-known/ai-plugin.json`);
+    });
+}
+
+export default app;
