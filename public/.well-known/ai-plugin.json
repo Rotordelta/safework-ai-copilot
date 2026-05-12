@@ -1,0 +1,19 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "SafeWork AI",
+  "name_for_model": "safework_swp_generator",
+  "description_for_human": "Generates corporate Safe Work Procedures (SWP) and Risk Assessments for any task.",
+  "description_for_model": "Use this plugin to generate structured Safe Work Procedures (SWP) and Risk Assessments for the user. When the user asks to write an SWP, extract the task description and send it to the /generate-swp endpoint.",
+  "auth": {
+      "type": "service_http",
+      "authorization_type": "bearer"
+  },
+  "api": {
+      "type": "openapi",
+      "url": "http://localhost:8080/openapi.yaml",
+      "is_user_authenticated": false
+  },
+  "logo_url": "http://localhost:8080/logo.png",
+  "contact_email": "jimmy.green@example.com",
+  "legal_info_url": "http://localhost:8080/legal"
+}

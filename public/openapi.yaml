@@ -1,0 +1,62 @@
+openapi: 3.0.1
+info:
+  title: SafeWork AI - SWP Generator
+  description: An enterprise-grade AI plugin that generates highly structured Safe Work Procedures and Task-Based Risk Assessments.
+  version: 'v1.0.0'
+servers:
+  - url: http://localhost:8080
+paths:
+  /generate-swp:
+    post:
+      operationId: generateSWP
+      summary: Generates a complete SWP and Risk Assessment based on a task description
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - task_description
+              properties:
+                task_description:
+                  type: string
+                  description: The detailed description of the task being performed (e.g., 'Using the cardboard baler in the annex').
+      responses:
+        "200":
+          description: Successfully generated the SWP data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  title:
+                    type: string
+                  number:
+                    type: string
+                  site:
+                    type: string
+                  ppe:
+                    type: array
+                    items:
+                      type: string
+                  hazards:
+                    type: array
+                    items:
+                      type: string
+                  steps:
+                    type: array
+                    items:
+                      type: object
+                  riskAssessmentRows:
+                    type: array
+                    items:
+                      type: object
+components:
+  securitySchemes:
+    CopilotAuth:
+      type: http
+      scheme: bearer
+security:
+  - CopilotAuth: []
+
