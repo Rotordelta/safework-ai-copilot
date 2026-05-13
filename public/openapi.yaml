@@ -4,7 +4,7 @@ info:
   description: An enterprise-grade AI plugin that generates highly structured Safe Work Procedures and Task-Based Risk Assessments.
   version: 'v1.0.0'
 servers:
-  - url: http://localhost:8080
+  - url: https://safework-ai-copilot.vercel.app
 paths:
   /generate-swp:
     post:
